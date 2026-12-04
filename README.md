@@ -21,6 +21,15 @@ MyDesk 免費提供，沒有自己的伺服器，也不蒐集你的資料。畫�
 | `MyDesk-<版本>-android.apk` | 手機版安裝檔 |
 | `MyDesk-<版本>-source.zip` | 手機版的完整原始碼（依 GPL-3.0 提供） |
 
+### 第一次執行出現「Windows 已保護您的電腦」
+
+第一次執行 `mydesk.exe` 時，Windows 可能會跳出藍色視窗「Windows 已保護您的電腦」。這不代表程式有問題：Windows 對還沒有很多人下載過、也沒有購買程式碼簽章的新程式都會這樣提醒，MyDesk 是免費軟體，沒有購買簽章。
+
+1. 按視窗裡的 **「其他資訊」**。
+2. 下方出現 **「仍要執行」** 按鈕，按下去。
+
+同一台電腦只需要做一次。請只從本頁的 Releases 下載 MyDesk，不要執行別人用訊息或 Email 傳給你的檔案。
+
 ## 系統需求
 
 - **電腦**：Windows 10 或 11（64 位元）。
@@ -79,6 +88,15 @@ Get the latest version from **[Releases](https://github.com/charlie711207/mydesk
 | `MyDesk-<version>-windows.zip` | Windows app. Unzip and run `mydesk.exe` |
 | `MyDesk-<version>-android.apk` | Android app |
 | `MyDesk-<version>-source.zip` | Complete source of the Android app (provided under GPL-3.0) |
+
+### "Windows protected your PC" on first run
+
+The first time you run `mydesk.exe`, Windows may show a blue "Windows protected your PC" window. This does not mean something is wrong: Windows shows it for any new program that is not yet widely downloaded and has no paid code-signing certificate, and MyDesk is free software without one.
+
+1. Click **More info**.
+2. Click the **Run anyway** button that appears.
+
+You only need to do this once per PC. Download MyDesk only from the Releases page of this repository, and do not run copies sent to you by message or email.
 
 ## Requirements
 
