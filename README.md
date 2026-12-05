@@ -50,6 +50,23 @@ MyDesk 免費提供，沒有自己的伺服器，也不蒐集你的資料。畫�
 
 同一台電腦只需要做一次。請只從本頁的 Releases 下載 MyDesk，不要執行別人用訊息或 Email 傳給你的檔案。
 
+### 手機版：安裝 APK
+
+MyDesk 手機版不在 Google Play 上架，要自己下載 APK 安裝。Android 對這種安裝方式會多問幾次，照下面做即可。
+
+1. **先裝 Tailscale**：到 Google Play 安裝 Tailscale，登入和電腦相同的帳號。
+2. **下載 APK**：用手機的瀏覽器開啟本頁的 [Releases](https://github.com/charlie711207/mydesk-releases/releases/latest)，點 `MyDesk-<版本>-android.apk`。瀏覽器若提示「這類檔案可能有害」，選擇仍要下載。
+3. **開啟安裝檔**：下載完成後點通知裡的檔案，或到「檔案」App 的「下載」資料夾點它。
+4. **允許這個來源安裝**：第一次會出現「基於安全考量，手機不允許安裝這個來源的不明應用程式」。按「設定」，把「允許這個來源」打開，再按返回，接著按「安裝」。這個開關是針對你用來開啟檔案的那個 App（瀏覽器或檔案管理），只需要開一次。
+5. **Google Play 安全防護的提示**：如果跳出「要掃描應用程式嗎」或「不安全的應用程式已遭封鎖」，可以先讓它掃描；要繼續安裝時按「更多詳細資料」→「仍要安裝」。
+6. **開啟 MyDesk**：第一次開啟會要求指紋或螢幕鎖驗證，並詢問通知權限，請允許。
+
+**Samsung 手機**：較新的機型預設開啟「自動封鎖程式」，會直接擋下 APK 安裝，而且不會出現上面的「設定」按鈕。請到「設定」→「安全性與隱私權」→「自動封鎖程式」暫時關閉，裝好 MyDesk 後再打開。
+
+**更新版本**：下載新版的 APK 直接安裝即可，會覆蓋舊版並保留設定與已配對的電腦，不需要先移除。
+
+各家手機的選單名稱和提示文字略有不同，以上以 Android 14 之後的版本為準。
+
 ## 系統需求
 
 - **電腦**：Windows 10 或 11（64 位元）。
@@ -123,6 +140,23 @@ The first time you run `mydesk.exe`, Windows may show a blue "Windows protected 
 2. Click the **Run anyway** button that appears.
 
 You only need to do this once per PC. Download MyDesk only from the Releases page of this repository, and do not run copies sent to you by message or email.
+
+### Installing the Android APK
+
+The phone app is not on Google Play, so you install the APK yourself. Android asks a few extra questions for this kind of install.
+
+1. **Install Tailscale first** from Google Play and sign in with the same account as your PC.
+2. **Download the APK**: open [Releases](https://github.com/charlie711207/mydesk-releases/releases/latest) in the phone's browser and tap `MyDesk-<version>-android.apk`. If the browser warns that this type of file can be harmful, choose to download anyway.
+3. **Open the file** from the download notification, or from the Downloads folder in the Files app.
+4. **Allow this source**: the first time, Android says the phone is not allowed to install unknown apps from this source. Tap **Settings**, turn on **Allow from this source**, go back and tap **Install**. The switch applies to the app you opened the file with and is only needed once.
+5. **Google Play Protect**: if it offers to scan the app or says it blocked an unsafe app, you can let it scan; to continue, tap **More details** → **Install anyway**.
+6. **Open MyDesk**: it asks for your fingerprint or screen lock and for the notification permission.
+
+**Samsung phones**: recent models have **Auto Blocker** on by default, which blocks APK installs without showing the Settings button above. Turn it off under Settings → Security and privacy → Auto Blocker, install MyDesk, then turn it back on.
+
+**Updating**: install the newer APK over the old one; settings and paired computers are kept.
+
+Menu names and prompts differ slightly between phone makers; the steps above follow Android 14 and later.
 
 ## Requirements
 
