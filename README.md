@@ -11,6 +11,26 @@ MyDesk 把三套現成的軟體整合在一起，並補上它們之間缺少的�
 
 MyDesk 免費提供，沒有自己的伺服器，也不蒐集你的資料。畫面、檔案與剪貼簿只在你自己的裝置之間傳送。
 
+## 畫面
+
+以下畫面裡的電腦名稱、位址與檔案都是示範資料。
+
+**電腦版：安裝檢查。** 逐項列出還缺什麼，按右邊的按鈕就能安裝或完成設定。
+
+<img src="images/pc-setup-check.png" width="760" alt="電腦版的「檢查」分頁：逐項列出 Tailscale、Sunshine、Moonlight、防火牆等項目的狀態，右邊是對應的安裝或設定按鈕">
+
+**電腦版：檔案傳輸。** 左邊是這台電腦，右邊是遠端電腦，勾選後上傳或下載。
+
+<img src="images/pc-files.png" width="760" alt="電腦版的檔案傳輸畫面：左右兩欄分別是本機與遠端的資料夾，中間是上傳與下載按鈕">
+
+**手機版與連線中的工具列。** 左：手機上的電腦清單，可以連線、傳檔、同步剪貼簿。中：手機與電腦互傳剪貼簿。右：電腦版連線中的工具列，可切換畫質、更新率、流量與螢幕，並送出遠端按鍵。
+
+<p>
+<img src="images/phone-devices.png" width="250" alt="手機版的電腦清單：每台電腦有連線、檔案、剪貼三個按鈕，下方列出自動發現的電腦">
+<img src="images/phone-clipboard.png" width="250" alt="手機版的剪貼簿選單：傳送手機的剪貼簿到電腦，或取得電腦的剪貼簿">
+<img src="images/pc-toolbar.png" width="196" alt="電腦版連線中的工具列：畫質、畫面更新率、流量、視窗大小、切換螢幕、遠端按鍵與中斷連線">
+</p>
+
 ## 下載
 
 請到本頁右側的 **[Releases](https://github.com/charlie711207/mydesk-releases/releases)** 下載最新版本，每一版有三個檔案：
@@ -78,6 +98,12 @@ MyDesk ties three existing programs together and fills the gaps between them:
 - **MyDesk itself** adds setup checks and one-step configuration, device pairing, file transfer, clipboard sync and an in-session toolbar.
 
 MyDesk is free. It has no server of its own and collects no data; your screen, files and clipboard travel only between your own devices.
+
+## Screenshots
+
+The interface is available in English. Device names and addresses shown are sample data; more screenshots are in the Chinese section above.
+
+<img src="images/pc-setup-check-en.png" width="760" alt="The Check tab of the Windows app: the status of Tailscale, Sunshine, Moonlight, the firewall rule and other items, each with a button to install or fix it">
 
 ## Download
 
