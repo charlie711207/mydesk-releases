@@ -204,7 +204,7 @@ footer a { color: var(--muted); }
           <span>Download Android APK<small class="ver">Android 10 or later</small></span>
         </a>
       </div>
-      <p class="fine"><span id="ver-line">See the Releases page for the latest version.</span> Before your first install, read the <a href="#install">three setup steps</a>.</p>
+      <p class="fine"><span id="ver-line">See the Releases page for the latest version.</span> Before your first install, read the <a href="#install">three setup steps</a>. The Windows button downloads the installer; there is also a <a id="dl-zip" href="https://github.com/charlie711207/mydesk-releases/releases/latest">portable version (zip)</a>.</p>
     </div>
     <div class="stage">
       <div class="win">
@@ -268,7 +268,7 @@ footer a { color: var(--muted); }
       </div>
       <div class="step">
         <h3>Host PC: install MyDesk and Sunshine</h3>
-        <p>Unzip and run <code>mydesk.exe</code>. On the Check tab, click Install to set up <b>Sunshine</b> (it sends the screen out), then follow the page for the firewall rule and start-up at sign-in.</p>
+        <p>Run the installer (or unzip the portable version and run <code>mydesk.exe</code>). On the Check tab, click Install to set up <b>Sunshine</b> (it sends the screen out), then follow the page for the firewall rule and start-up at sign-in.</p>
         <ul class="need"><li>MyDesk</li><li>Sunshine</li><li>Tailscale</li></ul>
       </div>
       <div class="step">
@@ -415,8 +415,12 @@ footer a { color: var(--muted); }
       <p>No. The host PC must be on with MyDesk running. Turning on the option to start MyDesk at sign-in is recommended.</p>
     </details>
     <details>
+      <summary>What is the difference between the installer and the portable version?</summary>
+      <p>The program is exactly the same. The installer is a double-click and a few Next buttons: it adds Start menu and desktop shortcuts, needs no administrator rights, and can be removed later under Installed apps in Windows. The portable version is a zip: unzip it and keep the whole folder wherever you like, which suits people who want to choose the location or keep it on a USB drive. The files in the folder must stay together; <code>mydesk.exe</code> does not run on its own. Both keep their settings in the same place, so nothing is lost when you switch.</p>
+    </details>
+    <details>
       <summary>Will I be told about new versions?</summary>
-      <p>Yes. Both apps check from time to time while they are open and show the release notes with a download link. Nothing installs by itself: you download and update. Settings and paired devices are kept.</p>
+      <p>Yes. Both apps check from time to time while they are open and show the release notes. On a PC, click Update Now and MyDesk downloads the new version, switches to it and opens again; on a phone, download it and tap to install. Nothing updates unless you ask. Settings and paired devices are kept.</p>
     </details>
     <details>
       <summary>Can I use it to help someone else with their PC?</summary>
@@ -432,9 +436,10 @@ footer a { color: var(--muted); }
 <section class="band cta">
   <div class="wrap">
     <h2>Take your PC with you</h2>
-    <p class="sec-lead" style="margin-left:auto;margin-right:auto">Free to download. Work through the Check tab and you are ready. Each release has three files: the PC app, the phone app, and the full source of the phone app.</p>
+    <p class="sec-lead" style="margin-left:auto;margin-right:auto">Free to download. Work through the Check tab and you are ready. Each release has four files: the PC installer, the portable PC version, the phone app, and the full source of the phone app.</p>
     <div class="btns">
       <a class="btn pri" id="dl-win2" href="https://github.com/charlie711207/mydesk-releases/releases/latest">Download for Windows</a>
+      <a class="btn" id="dl-zip2" href="https://github.com/charlie711207/mydesk-releases/releases/latest">Windows portable (zip)</a>
       <a class="btn" id="dl-apk2" href="https://github.com/charlie711207/mydesk-releases/releases/latest">Download Android APK</a>
       <a class="btn" href="https://github.com/charlie711207/mydesk-releases/releases">All releases</a>
     </div>
@@ -491,9 +496,10 @@ footer a { color: var(--muted); }
         return null;
       }
       function mb(a) { return (a.size / 1048576).toFixed(1) + ' MB'; }
-      var win = find('windows.zip'), apk = find('android.apk');
+      // Prefer the installer; older releases only have the zip.
+      var zip = find('windows.zip'), win = find('windows-setup.exe') || zip, apk = find('android.apk');
       var v = String(j.tag_name || '').replace(/^v/i, '');
-      [['dl-win', win], ['dl-win2', win], ['dl-apk', apk], ['dl-apk2', apk]].forEach(function (p) {
+      [['dl-win', win], ['dl-win2', win], ['dl-zip', zip], ['dl-zip2', zip], ['dl-apk', apk], ['dl-apk2', apk]].forEach(function (p) {
         var el = document.getElementById(p[0]);
         if (!el || !p[1]) return;
         el.href = p[1].browser_download_url;

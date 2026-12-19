@@ -35,17 +35,18 @@ MyDesk 免費提供，沒有自己的伺服器，也不蒐集你的資料。畫�
 
 ## 下載
 
-請到本頁右側的 **[Releases](https://github.com/charlie711207/mydesk-releases/releases)** 下載最新版本，每一版有三個檔案：
+請到本頁右側的 **[Releases](https://github.com/charlie711207/mydesk-releases/releases)** 下載最新版本，每一版有四個檔案：
 
 | 檔案 | 說明 |
 |---|---|
-| `MyDesk-<版本>-windows.zip` | 電腦版。解壓縮後執行資料夾裡的 `mydesk.exe` |
+| `MyDesk-<版本>-windows-setup.exe` | 電腦版安裝檔（建議）。點兩下照畫面安裝，不需要系統管理員權限 |
+| `MyDesk-<版本>-windows.zip` | 電腦版免安裝版，內容相同。解壓縮後執行資料夾裡的 `mydesk.exe`，資料夾裡的檔案要放在一起 |
 | `MyDesk-<版本>-android.apk` | 手機版安裝檔 |
 | `MyDesk-<版本>-source.zip` | 手機版的完整原始碼（依 GPL-3.0 提供） |
 
 ### 第一次執行出現「Windows 已保護您的電腦」
 
-第一次執行 `mydesk.exe` 時，Windows 可能會跳出藍色視窗「Windows 已保護您的電腦」。這不代表程式有問題：Windows 對還沒有很多人下載過、也沒有購買程式碼簽章的新程式都會這樣提醒，MyDesk 是免費軟體，沒有購買簽章。
+第一次執行安裝檔或 `mydesk.exe` 時，Windows 可能會跳出藍色視窗「Windows 已保護您的電腦」。這不代表程式有問題：Windows 對還沒有很多人下載過、也沒有購買程式碼簽章的新程式都會這樣提醒，MyDesk 是免費軟體，沒有購買簽章。
 
 1. 按視窗裡的 **「其他資訊」**。
 2. 下方出現 **「仍要執行」** 按鈕，按下去。
@@ -127,17 +128,18 @@ The interface is available in English. Device names and addresses shown are samp
 
 ## Download
 
-Get the latest version from **[Releases](https://github.com/charlie711207/mydesk-releases/releases)**. Each release has three files:
+Get the latest version from **[Releases](https://github.com/charlie711207/mydesk-releases/releases)**. Each release has four files:
 
 | File | What it is |
 |---|---|
-| `MyDesk-<version>-windows.zip` | Windows app. Unzip and run `mydesk.exe` |
+| `MyDesk-<version>-windows-setup.exe` | Windows installer (recommended). Double-click and follow the steps; no administrator rights needed |
+| `MyDesk-<version>-windows.zip` | Portable Windows version with the same contents. Unzip and run `mydesk.exe`; keep the files in the folder together |
 | `MyDesk-<version>-android.apk` | Android app |
 | `MyDesk-<version>-source.zip` | Complete source of the Android app (provided under GPL-3.0) |
 
 ### "Windows protected your PC" on first run
 
-The first time you run `mydesk.exe`, Windows may show a blue "Windows protected your PC" window. This does not mean something is wrong: Windows shows it for any new program that is not yet widely downloaded and has no paid code-signing certificate, and MyDesk is free software without one.
+The first time you run the installer or `mydesk.exe`, Windows may show a blue "Windows protected your PC" window. This does not mean something is wrong: Windows shows it for any new program that is not yet widely downloaded and has no paid code-signing certificate, and MyDesk is free software without one.
 
 1. Click **More info**.
 2. Click the **Run anyway** button that appears.

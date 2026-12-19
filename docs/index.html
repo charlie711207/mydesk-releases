@@ -204,7 +204,7 @@ footer a { color: var(--muted); }
           <span>下載 Android APK<small class="ver">Android 10 以上</small></span>
         </a>
       </div>
-      <p class="fine"><span id="ver-line">最新版本請見 Releases 頁。</span> 第一次安裝前，建議先看<a href="#install">安裝三步驟</a>。</p>
+      <p class="fine"><span id="ver-line">最新版本請見 Releases 頁。</span> 第一次安裝前，建議先看<a href="#install">安裝三步驟</a>。電腦版預設下載安裝檔，也可以改用<a id="dl-zip" href="https://github.com/charlie711207/mydesk-releases/releases/latest">免安裝版（zip）</a>。</p>
     </div>
     <div class="stage">
       <div class="win">
@@ -268,7 +268,7 @@ footer a { color: var(--muted); }
       </div>
       <div class="step">
         <h3>被連線的電腦：安裝 MyDesk 與 Sunshine</h3>
-        <p>解壓縮後執行 <code>mydesk.exe</code>，到「檢查」頁按「安裝」裝好 <b>Sunshine</b>（負責把畫面送出去），再照頁面完成防火牆規則與開機啟動。</p>
+        <p>執行安裝檔（或解壓縮免安裝版後執行 <code>mydesk.exe</code>），到「檢查」頁按「安裝」裝好 <b>Sunshine</b>（負責把畫面送出去），再照頁面完成防火牆規則與開機啟動。</p>
         <ul class="need"><li>MyDesk</li><li>Sunshine</li><li>Tailscale</li></ul>
       </div>
       <div class="step">
@@ -415,8 +415,12 @@ footer a { color: var(--muted); }
       <p>連不到。被連線的電腦要開著，而且 MyDesk 要在執行中；建議開啟「開機時自動啟動 MyDesk」。</p>
     </details>
     <details>
+      <summary>電腦版的安裝檔和免安裝版有什麼不同？</summary>
+      <p>程式內容完全相同。安裝檔點兩下照畫面完成，會建立開始功能表與桌面捷徑，不需要系統管理員權限，之後可以在 Windows 的「已安裝的應用程式」移除。免安裝版是一個 zip，解壓縮後整個資料夾放在哪裡都可以，適合想自己管理位置或放在隨身碟的人；資料夾裡的檔案要放在一起，不能只拿出 <code>mydesk.exe</code>。兩種的設定存在同一個地方，換著用不會遺失。</p>
+    </details>
+    <details>
       <summary>有新版本時會通知嗎？</summary>
-      <p>會。電腦版和手機版開著的時候會定期檢查，有新版時顯示版本說明與下載連結。不會自動安裝，要自己下載更新；設定和已配對的裝置會保留。</p>
+      <p>會。電腦版和手機版開著的時候會定期檢查，有新版時顯示版本說明。電腦版按「立即更新」就會自己下載、換成新版再重新開啟；手機版下載後點開安裝。不會在你沒按的情況下自己更新；設定和已配對的裝置會保留。</p>
     </details>
     <details>
       <summary>可以拿來幫別人遠端處理電腦嗎？</summary>
@@ -432,9 +436,10 @@ footer a { color: var(--muted); }
 <section class="band cta">
   <div class="wrap">
     <h2>把自己的電腦帶在身上</h2>
-    <p class="sec-lead" style="margin-left:auto;margin-right:auto">免費下載，照「檢查」頁一項一項完成就能開始使用。每一版有三個檔案：電腦版、手機版，以及手機版的完整原始碼。</p>
+    <p class="sec-lead" style="margin-left:auto;margin-right:auto">免費下載，照「檢查」頁一項一項完成就能開始使用。每一版有四個檔案：電腦版的安裝檔與免安裝版、手機版，以及手機版的完整原始碼。</p>
     <div class="btns">
       <a class="btn pri" id="dl-win2" href="https://github.com/charlie711207/mydesk-releases/releases/latest">下載 Windows 版</a>
+      <a class="btn" id="dl-zip2" href="https://github.com/charlie711207/mydesk-releases/releases/latest">Windows 免安裝版（zip）</a>
       <a class="btn" id="dl-apk2" href="https://github.com/charlie711207/mydesk-releases/releases/latest">下載 Android APK</a>
       <a class="btn" href="https://github.com/charlie711207/mydesk-releases/releases">所有版本</a>
     </div>
@@ -491,9 +496,10 @@ footer a { color: var(--muted); }
         return null;
       }
       function mb(a) { return (a.size / 1048576).toFixed(1) + ' MB'; }
-      var win = find('windows.zip'), apk = find('android.apk');
+      // Prefer the installer; older releases only have the zip.
+      var zip = find('windows.zip'), win = find('windows-setup.exe') || zip, apk = find('android.apk');
       var v = String(j.tag_name || '').replace(/^v/i, '');
-      [['dl-win', win], ['dl-win2', win], ['dl-apk', apk], ['dl-apk2', apk]].forEach(function (p) {
+      [['dl-win', win], ['dl-win2', win], ['dl-zip', zip], ['dl-zip2', zip], ['dl-apk', apk], ['dl-apk2', apk]].forEach(function (p) {
         var el = document.getElementById(p[0]);
         if (!el || !p[1]) return;
         el.href = p[1].browser_download_url;
