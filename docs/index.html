@@ -107,6 +107,9 @@ header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, va
 .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px 20px; counter-increment: s; }
 .step::before { content: "0" counter(s); display: block; font-weight: 700; color: var(--brand); font-size: 14px; letter-spacing: 1px; margin-bottom: 6px; }
 .step p { color: var(--muted); font-size: 15px; margin: 0; }
+.step b { color: var(--ink); }
+.need { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; }
+.need li { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--soft); color: var(--brand); }
 .note { margin-top: 18px; background: var(--warn-bg); color: var(--warn); border-radius: 14px; padding: 14px 18px; font-size: 15px; }
 .note a { color: inherit; font-weight: 600; }
 .note b { display: block; margin-bottom: 2px; }
@@ -253,21 +256,24 @@ footer a { color: var(--muted); }
   <div class="wrap">
     <div class="eyebrow">安裝</div>
     <h2>三個步驟，之後一鍵連線</h2>
-    <p class="sec-lead">不用設定路由器的連接埠轉送、不用固定 IP、不用記位址。第一次設定大約十到二十分鐘，主要花在安裝 Tailscale 與 Sunshine；之後開啟 MyDesk 按「連線」就好。</p>
+    <p class="sec-lead">不用設定路由器的連接埠轉送、不用固定 IP、不用記位址。第一次設定大約十到二十分鐘，主要花在安裝 Tailscale、Sunshine 與 Moonlight；之後開啟 MyDesk 按「連線」就好。</p>
     <div class="steps">
       <div class="step">
         <h3>每台裝置安裝 Tailscale</h3>
         <p>電腦和手機都安裝 Tailscale，並登入同一個帳號。這一步讓裝置在任何網路下都找得到彼此。</p>
       </div>
       <div class="step">
-        <h3>在要被連線的電腦開啟 MyDesk</h3>
-        <p>解壓縮後執行 <code>mydesk.exe</code>，照「檢查」頁一項一項完成：安裝 Sunshine、建立防火牆規則、設定開機啟動。</p>
+        <h3>被連線的電腦：安裝 MyDesk 與 Sunshine</h3>
+        <p>解壓縮後執行 <code>mydesk.exe</code>，到「檢查」頁按「安裝」裝好 <b>Sunshine</b>（負責把畫面送出去），再照頁面完成防火牆規則與開機啟動。</p>
+        <ul class="need"><li>MyDesk</li><li>Sunshine</li><li>Tailscale</li></ul>
       </div>
       <div class="step">
-        <h3>用另一台電腦或手機連線</h3>
-        <p>在控制端安裝 MyDesk，清單裡會出現你的電腦。第一次要配對授權，之後按「連線」就能操作。</p>
+        <h3>控制端：安裝 MyDesk，電腦再加 Moonlight</h3>
+        <p>用來連線的電腦同樣到「檢查」頁安裝 <b>Moonlight</b>（負責顯示畫面）；手機只要裝 MyDesk，已內建。第一次配對授權後，按「連線」就能操作。</p>
+        <ul class="need"><li>MyDesk</li><li>Moonlight（僅電腦）</li><li>Tailscale</li></ul>
       </div>
     </div>
+    <p class="fine" style="margin-top:14px">Sunshine 和 Moonlight 不用自己去找安裝檔：MyDesk 的「檢查」頁會列出還缺哪一項，按右邊的按鈕就會安裝。一台電腦如果既要被連線、也要連別台，兩個都裝。</p>
     <div class="notes">
       <div class="note"><b>Windows 出現「Windows 已保護您的電腦」</b>按「其他資訊」，再按出現的「仍要執行」。MyDesk 是免費軟體，沒有購買程式碼簽章，所以第一次執行會有這個提醒。<a href="guide.html#smartscreen">圖解步驟</a></div>
       <div class="note"><b>手機安裝 APK 被擋下</b>要先允許用來開啟檔案的 App 安裝應用程式；Samsung 手機要暫時關閉「自動封鎖程式」。<a href="guide.html#app-s2">詳細步驟</a></div>
