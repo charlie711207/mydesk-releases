@@ -94,11 +94,10 @@ MyDesk 手機版不在 Google Play 上架，要自己下載 APK 安裝。Android
 - **電腦版**不含 GPL 程式碼。Sunshine、Moonlight（電腦版）與 Tailscale 是由你另外從官方來源安裝的獨立程式，各有自己的授權與條款。
 - MyDesk 與 Tailscale Inc.、LizardByte（Sunshine）及 Moonlight 專案沒有隸屬或合作關係；這些名稱是各自所有人的商標。
 
-## 開發者與聯絡方式
+## 作者與聯絡方式
 
-- 開發者：Charlie Liu
-- Email：contact@aplus.trading
-- 網站：https://aplus.trading
+- 作者：查理愛亂搞
+- 聯絡方式：Facebook 粉絲專頁 https://www.facebook.com/CharlieTinkers
 - 問題回報與功能建議：[Issues](https://github.com/charlie711207/mydesk-releases/issues)（留言是公開的，請不要貼上密碼、確認碼或裝置位址）
 
 ---
@@ -180,9 +179,8 @@ The illustrated guide ships with the app: open MyDesk and choose **Help**. The g
 - The **Windows app** contains no GPL code. Sunshine, Moonlight for PC and Tailscale are separate programs that you install from their official sources under their own licences and terms.
 - MyDesk is not affiliated with or endorsed by Tailscale Inc., LizardByte (Sunshine) or the Moonlight project.
 
-## Developer and contact
+## Author and contact
 
-- Developer: Charlie Liu
-- Email: contact@aplus.trading
-- Website: https://aplus.trading
+- Author: 查理愛亂搞 (Charlie Tinkers)
+- Contact: Facebook page https://www.facebook.com/CharlieTinkers
 - Bug reports and suggestions: [Issues](https://github.com/charlie711207/mydesk-releases/issues) (public — please do not post passwords, pairing codes or device addresses)
