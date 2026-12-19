@@ -2,6 +2,8 @@
 
 自己用的遠端桌面：從另一台電腦或 Android 手機，連回自己的 Windows 電腦。
 
+**網站與圖解說明：<https://charlie711207.github.io/mydesk-releases/>**
+
 MyDesk 把三套現成的軟體整合在一起，並補上它們之間缺少的部分：
 
 - **Tailscale**：讓你的裝置在任何網路下都能互相連到，連線全程加密。
@@ -105,6 +107,8 @@ MyDesk 手機版不在 Google Play 上架，要自己下載 APK 安裝。Android
 # MyDesk (English)
 
 Remote desktop for your own devices: connect to your Windows PC from another PC or an Android phone.
+
+**Website and illustrated guide (Traditional Chinese): <https://charlie711207.github.io/mydesk-releases/>**
 
 MyDesk ties three existing programs together and fills the gaps between them:
 
