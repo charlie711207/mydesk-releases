@@ -9,6 +9,8 @@
 <meta property="og:description" content="Windows 電腦與 Android 手機都能連回自己的電腦，還能傳檔案、同步剪貼簿。免費，沒有自己的伺服器。">
 <meta property="og:image" content="https://charlie711207.github.io/mydesk-releases/images/pc-files.png">
 <meta property="og:type" content="website">
+<link rel="alternate" hreflang="zh-Hant" href="https://charlie711207.github.io/mydesk-releases/">
+<link rel="alternate" hreflang="en" href="https://charlie711207.github.io/mydesk-releases/en/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%232F6FED'/%3E%3Crect x='10' y='12' width='28' height='19' rx='2.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M18 37h12M24 31v6' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -48,7 +50,8 @@ header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, va
 .nav .links a { color: var(--muted); text-decoration: none; font-size: 15px; white-space: nowrap; }
 .nav .links a:hover { color: var(--ink); }
 .nav .links a.gh { color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; }
-@media (max-width: 720px) { .nav .links a:not(.gh):not(.keep) { display: none; } }
+@media (max-width: 720px) { .nav .links a:not(.gh):not(.keep) { display: none; } .nav .links { gap: 14px; } }
+@media (max-width: 420px) { .nav .links a.keep:not(.lang) { display: none; } }
 
 /* buttons */
 .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 10px; }
@@ -176,6 +179,7 @@ footer a { color: var(--muted); }
       <a href="#compare">比較</a>
       <a href="#faq">常見問題</a>
       <a class="keep" href="guide.html">完整說明</a>
+      <a class="keep lang" href="en/" hreflang="en" lang="en">English</a>
       <a class="gh" href="https://github.com/charlie711207/mydesk-releases">GitHub</a>
     </nav>
   </div>

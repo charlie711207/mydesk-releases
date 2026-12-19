@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyDesk | Free remote desktop for your own PC (Windows, Android)</title>
+<meta name="description" content="MyDesk combines Tailscale, Sunshine and Moonlight into one remote desktop: reach your own PC from another Windows PC or an Android phone, transfer files and sync the clipboard. Free, with no servers of its own.">
+<meta property="og:title" content="MyDesk | Remote control for your PC. No device limit, no quality limit">
+<meta property="og:description" content="Reach your own PC from a Windows PC or an Android phone, transfer files and sync the clipboard. Free, with no servers of its own.">
+<meta property="og:image" content="https://charlie711207.github.io/mydesk-releases/images/pc-files.png">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="zh-Hant" href="https://charlie711207.github.io/mydesk-releases/">
+<link rel="alternate" hreflang="en" href="https://charlie711207.github.io/mydesk-releases/en/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%232F6FED'/%3E%3Crect x='10' y='12' width='28' height='19' rx='2.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M18 37h12M24 31v6' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f7f8fc; --card: #ffffff; --ink: #171a21; --muted: #5b6270; --line: #dfe3ec;
+  --brand: #2f6fed; --brand-ink: #ffffff; --soft: #eaf0ff; --ok: #1f8f55; --warn: #a15c00; --warn-bg: #fff5dc;
+  --shadow: 0 10px 30px rgba(24, 39, 75, .10);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1218; --card: #171b24; --ink: #eef1f7; --muted: #a3abba; --line: #2a3040;
+    --brand: #6d9bff; --brand-ink: #0b1020; --soft: #1b2540; --ok: #5fd08f; --warn: #ffc766; --warn-bg: #2c2412;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.75 "Segoe UI", "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif; }
+a { color: var(--brand); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+section { padding: 64px 0; }
+h1 { font-size: clamp(30px, 5.2vw, 50px); line-height: 1.22; margin: 0 0 18px; letter-spacing: -.5px; text-wrap: balance; }
+h2 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.3; margin: 0 0 10px; text-wrap: balance; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); font-size: 18px; max-width: 46em; }
+.claims { font-size: 16px; color: var(--ink); margin-top: -2px; }
+.sec-lead { color: var(--muted); max-width: 44em; margin-bottom: 28px; }
+.eyebrow { color: var(--brand); font-weight: 600; font-size: 14px; letter-spacing: .5px; margin-bottom: 8px; }
+
+/* nav */
+header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; gap: 22px; height: 60px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
+.logo svg { width: 30px; height: 30px; }
+.nav .links { display: flex; gap: 20px; margin-left: auto; align-items: center; }
+.nav .links a { color: var(--muted); text-decoration: none; font-size: 15px; white-space: nowrap; }
+.nav .links a:hover { color: var(--ink); }
+.nav .links a.gh { color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; }
+@media (max-width: 720px) { .nav .links a:not(.gh):not(.keep) { display: none; } .nav .links { gap: 14px; } }
+@media (max-width: 420px) { .nav .links a.keep:not(.lang) { display: none; } }
+
+/* buttons */
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 10px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 12px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.btn.pri { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.btn small { display: block; font-weight: 400; font-size: 12px; opacity: .85; line-height: 1.2; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.fine { color: var(--muted); font-size: 14px; }
+
+/* hero */
+.hero { padding: 56px 0 36px; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+.stage { position: relative; padding: 0 0 30px 0; }
+.win { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: var(--shadow); }
+.win .bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.win .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: inline-block; }
+.win .bar span { margin-left: 6px; }
+.phone { position: absolute; right: -6px; bottom: 0; width: 27%; min-width: 108px; border: 5px solid #11141b; border-radius: 22px;
+  overflow: hidden; box-shadow: var(--shadow); background: #11141b; }
+@media (max-width: 900px) { .phone { right: 6px; } }
+
+/* facts */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.fact b { display: block; font-size: 17px; }
+.fact span { color: var(--muted); font-size: 14px; }
+@media (max-width: 720px) { .facts { grid-template-columns: 1fr; } }
+
+/* cards */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .grid3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid3 { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.card p { color: var(--muted); font-size: 15px; margin: 0; }
+.ico { width: 40px; height: 40px; border-radius: 11px; background: var(--soft); color: var(--brand); display: grid; place-items: center; margin-bottom: 12px; }
+.ico svg { width: 22px; height: 22px; }
+
+/* how it works */
+.band { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.flow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: stretch; margin-top: 8px; }
+.node { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: var(--bg); }
+.node h3 { margin-bottom: 8px; }
+.node ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.pipe { display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 13px; min-width: 170px; }
+.pipe .ln { width: 100%; height: 0; border-top: 2px dashed var(--brand); margin: 8px 0; position: relative; }
+.pipe b { color: var(--brand); font-size: 14px; }
+@media (max-width: 800px) { .flow { grid-template-columns: 1fr; } .pipe .ln { width: 0; height: 34px; border-top: 0; border-left: 2px dashed var(--brand); margin: 6px auto; } }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tag { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--soft); color: var(--brand); }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px 20px; counter-increment: s; }
+.step::before { content: "0" counter(s); display: block; font-weight: 700; color: var(--brand); font-size: 14px; letter-spacing: 1px; margin-bottom: 6px; }
+.step p { color: var(--muted); font-size: 15px; margin: 0; }
+.step b { color: var(--ink); }
+.need { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; }
+.need li { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--soft); color: var(--brand); }
+.note { margin-top: 18px; background: var(--warn-bg); color: var(--warn); border-radius: 14px; padding: 14px 18px; font-size: 15px; }
+.note a { color: inherit; font-weight: 600; }
+.note b { display: block; margin-bottom: 2px; }
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 800px) { .notes { grid-template-columns: 1fr; } }
+
+/* gallery */
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 800px) { .shots { grid-template-columns: 1fr; } }
+figure { margin: 0; }
+figure img { border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); background: #fff; }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.tall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; align-items: start; }
+@media (max-width: 700px) { .tall { grid-template-columns: 1fr 1fr; } }
+.tall img { max-height: 560px; width: auto; margin: 0 auto; }
+
+/* table + faq */
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 15px; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+td:first-child { white-space: nowrap; font-weight: 600; }
+@media (max-width: 600px) { td:first-child { white-space: normal; } }
+.tscroll { overflow-x: auto; }
+table.cmp { min-width: 720px; }
+table.cmp td:first-child { white-space: nowrap; color: var(--muted); font-weight: 600; }
+table.cmp .me { background: var(--soft); font-weight: 600; }
+table.cmp th.me { color: var(--brand); }
+.band .card, .band .fact { background: var(--bg); }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; margin-bottom: 10px; }
+summary { cursor: pointer; padding: 15px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--brand); font-size: 20px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p, details ol { color: var(--muted); font-size: 15px; }
+details > :last-child { padding-bottom: 16px; margin-bottom: 0; }
+details ol { padding-left: 20px; margin: 0 0 12px; }
+
+/* cta + footer */
+.cta { text-align: center; }
+.cta .btns { justify-content: center; }
+footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--muted); font-size: 14px; }
+.foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 26px; }
+@media (max-width: 720px) { .foot { grid-template-columns: 1fr; } }
+footer h4 { margin: 0 0 8px; color: var(--ink); font-size: 14px; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { margin-bottom: 4px; }
+footer a { color: var(--muted); }
+.legal { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#2F6FED"/><rect x="10" y="12" width="28" height="19" rx="2.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M18 37h12M24 31v6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      MyDesk
+    </a>
+    <nav class="links">
+      <a href="#how">How it works</a>
+      <a href="#install">Setup</a>
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+      <a class="keep" href="../guide.html">Guide (中文)</a>
+      <a class="keep lang" href="../" hreflang="zh-Hant" lang="zh-Hant">中文</a>
+      <a class="gh" href="https://github.com/charlie711207/mydesk-releases">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Free · Windows and Android</div>
+      <h1>Remote control for your PC. No device limit, no quality limit.</h1>
+      <p class="lead">Use your phone or another computer to work on your Windows PC at home or at the office. No limit on devices, session time or quality, up to 4K at 144 FPS, with file transfer and clipboard sync.</p>
+      <p class="lead claims">Free. No MyDesk account, no router setup, no relay servers.</p>
+      <div class="btns">
+        <a class="btn pri" id="dl-win" href="https://github.com/charlie711207/mydesk-releases/releases/latest">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+          <span>Download for Windows<small class="ver">Windows 10 / 11 · 64-bit</small></span>
+        </a>
+        <a class="btn" id="dl-apk" href="https://github.com/charlie711207/mydesk-releases/releases/latest">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 9h10v8a1 1 0 0 1-1 1h-1v3h-2v-3h-2v3H9v-3H8a1 1 0 0 1-1-1zM4 9.5h2V16H4zM18 9.5h2V16h-2zM8.2 4.3 7 2.6l.7-.5 1.3 1.8a6 6 0 0 1 6 0l1.3-1.8.7.5-1.2 1.7A5 5 0 0 1 17 8H7a5 5 0 0 1 1.2-3.7zM10 6.4a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4zm4 0a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4z"/></svg>
+          <span>Download Android APK<small class="ver">Android 10 or later</small></span>
+        </a>
+      </div>
+      <p class="fine"><span id="ver-line">See the Releases page for the latest version.</span> Before your first install, read the <a href="#install">three setup steps</a>.</p>
+    </div>
+    <div class="stage">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>MyDesk — Setup Check</span></div>
+        <img src="../images/pc-setup-check-en.png" width="1100" height="720" alt="MyDesk on a PC: the Check tab lists what is installed and what is still missing">
+      </div>
+      <div class="phone"><img src="../images/phone-devices-en.png" width="384" height="832" alt="MyDesk on a phone: the list of your computers"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b>Free to use</b><span>No fees, no ad tracking, and no MyDesk account to sign up for.</span></div>
+      <div class="fact"><b>No servers of its own</b><span>Screen, files and clipboard travel only between your own devices.</span></div>
+      <div class="fact"><b>Open-source phone app</b><span>Released under GPL-3.0, with full source in every release.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>Your screen never passes through our servers</h2>
+    <p class="sec-lead">Because we do not run any. Screen, keyboard and mouse, files and clipboard all travel over the encrypted private network that Tailscale builds between your devices.</p>
+    <div class="flow">
+      <div class="node">
+        <h3>The device in your hands</h3>
+        <ul>
+          <li>Windows PC: MyDesk + Moonlight</li>
+          <li>Android phone: MyDesk (streaming built in)</li>
+        </ul>
+        <div class="tags"><span class="tag">Client</span></div>
+      </div>
+      <div class="pipe"><div><b>Encrypted Tailscale tunnel</b><div class="ln"></div>Screen, input, files, clipboard</div></div>
+      <div class="node">
+        <h3>The PC you connect to</h3>
+        <ul>
+          <li>Windows PC: MyDesk + Sunshine</li>
+          <li>MyDesk must be running to accept connections</li>
+        </ul>
+        <div class="tags"><span class="tag">Host</span></div>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="card"><h3>No MyDesk account</h3><p>Who can reach your PC is decided by your own Tailscale network. Devices must also be paired and authorized once before they can connect or transfer files.</p></div>
+      <div class="card"><h3>No usage data collected</h3><p>No analytics, no crash reports, no ad tracking. The only outside request asks GitHub for the latest version number, and you can turn it off in Settings.</p></div>
+      <div class="card"><h3>Verify it yourself</h3><p>Every release includes the full source of the phone app (GPL-3.0). The Releases page lists a SHA-256 hash for each download, so you can check the file is unaltered.</p></div>
+    </div>
+    <p class="fine" style="margin-top:14px">Tailscale knows your account, device names and which devices connect to each other, under its own privacy policy. Details are in the <a href="../guide.html#privacy">privacy section of the guide</a> (Chinese).</p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="eyebrow">Setup</div>
+    <h2>Three steps, then one click to connect</h2>
+    <p class="sec-lead">No port forwarding on your router, no static IP, no addresses to remember. First-time setup takes about ten to twenty minutes, mostly installing Tailscale, Sunshine and Moonlight. After that, open MyDesk and click Connect.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Install Tailscale on every device</h3>
+        <p>Install Tailscale on your PCs and phone and sign in to the same account. This lets your devices find each other on any network.</p>
+      </div>
+      <div class="step">
+        <h3>Host PC: install MyDesk and Sunshine</h3>
+        <p>Unzip and run <code>mydesk.exe</code>. On the Check tab, click Install to set up <b>Sunshine</b> (it sends the screen out), then follow the page for the firewall rule and start-up at sign-in.</p>
+        <ul class="need"><li>MyDesk</li><li>Sunshine</li><li>Tailscale</li></ul>
+      </div>
+      <div class="step">
+        <h3>Client: install MyDesk, plus Moonlight on a PC</h3>
+        <p>On the PC you connect from, use the Check tab to install <b>Moonlight</b> (it shows the screen). A phone only needs MyDesk, which has it built in. Pair and authorize once, then click Connect.</p>
+        <ul class="need"><li>MyDesk</li><li>Moonlight (PC only)</li><li>Tailscale</li></ul>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:14px">You do not have to hunt for the Sunshine and Moonlight installers: the Check tab in MyDesk lists what is missing and installs it when you click the button. A PC that both hosts and connects to others needs both.</p>
+    <div class="notes">
+      <div class="note"><b>Windows shows "Windows protected your PC"</b>Click "More info", then "Run anyway". MyDesk is free software without a paid code-signing certificate, so Windows shows this notice the first time. <a href="../guide.html#smartscreen">Illustrated steps (Chinese)</a></div>
+      <div class="note"><b>The phone blocks the APK</b>Allow the app you open the file with to install apps. On Samsung phones, turn off Auto Blocker for the moment. <a href="../guide.html#app-s2">Detailed steps (Chinese)</a></div>
+    </div>
+    <p style="margin-top:22px"><a class="btn" href="../guide.html">Read the full illustrated guide (Chinese) →</a></p>
+  </div>
+</section>
+
+<section id="features" class="band">
+  <div class="wrap">
+    <div class="eyebrow">Features</div>
+    <h2>A sharp picture, with your files and clipboard along</h2>
+    <p class="sec-lead">The picture can match your screen and show pixel for pixel, so text stays crisp. Switch between the remote monitors, move files and share the clipboard, as if you were sitting at that PC.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.500-7-5-7-10V6z"/></svg></div>
+        <h3>Step-by-step setup check</h3>
+        <p>The Check tab lists what this PC still needs: Tailscale, Sunshine, Moonlight, the firewall rule. Click the button beside each item to install or configure it.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><path d="M9 15V9l-1.500 1M15 15V9l-1.500 1M12 10.500v.01M12 13.500v.01"/></svg></div>
+        <h3>1:1 display, crisp text</h3>
+        <p>Set Window Size to "Actual size 1:1" or Full Screen and each remote pixel maps to one pixel on your screen. Nothing is scaled, so small text, spreadsheets and code stay easy to read.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M8 10h8M14 8l2 2-2 2"/></svg></div>
+        <h3>Resolution that fits your screen</h3>
+        <p>Choose "Match local screen" and the remote PC sends a picture at your own screen's resolution. Or pick "Match remote screen", or a fixed HD, FHD, 2K or 4K.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="9" rx="1.500"/><rect x="10" y="9" width="12" height="9" rx="1.500"/></svg></div>
+        <h3>Switch between monitors</h3>
+        <p>When the remote PC has several monitors, the toolbar lists each one with its resolution. Click to view another.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></div>
+        <h3>Adjust frame rate and bitrate any time</h3>
+        <p>Frame rates of 30, 60, 120 and 144 FPS, bitrates from 1 to 40 Mbps. Lower the bitrate when the network struggles. Changing a setting reconnects for a few seconds.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6l2 2h8v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 14h6M13 12l2 2-2 2"/></svg></div>
+        <h3>Two-way file transfer</h3>
+        <p>Two panes show this PC and the remote one. Tick files, then upload or download, with live progress. Between PCs you can also drag files straight onto the remote window.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></svg></div>
+        <h3>Clipboard sync</h3>
+        <p>Copy on one PC, paste on the other. On a phone, send or fetch the text with one tap.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/></svg></div>
+        <h3>Works from your phone</h3>
+        <p>The Android app has streaming built in, with no separate Moonlight install. Share a file or text from any app to MyDesk to send it to your PC.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Access under your control</h3>
+        <p>Devices must be paired and authorized before they can connect or transfer files. The phone app can be locked with your fingerprint. The host keeps a log of who connected, when, and which files moved.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="eyebrow">Compare</div>
+    <h2>How does it compare?</h2>
+    <p class="sec-lead">MyDesk streams with the same technology as a do-it-yourself Sunshine and Moonlight setup. What it adds is guided setup, file transfer and clipboard sync. It supports fewer platforms than commercial tools, and the table says so plainly.</p>
+    <div class="tscroll">
+    <table class="cmp">
+      <tr><th></th><th class="me">MyDesk</th><th>Sunshine + Moonlight on your own</th><th>Typical commercial remote desktop</th></tr>
+      <tr><td>Price</td><td class="me">Free</td><td>Free</td><td>Usually a free tier, often limited by use, device count or features</td></tr>
+      <tr><td>Where the screen travels</td><td class="me">Only between your devices (Tailscale)</td><td>Only between your devices</td><td>Usually needs a vendor account; traffic may pass through the vendor's servers</td></tr>
+      <tr><td>Setup</td><td class="me">The Check tab walks you through it; pairing happens in the app</td><td>Install and open the firewall yourself, then enter a pairing PIN in the Sunshine web page</td><td>Install and sign in; the least effort</td></tr>
+      <tr><td>Away from home</td><td class="me">Through Tailscale, no router changes</td><td>You set up a VPN or port forwarding yourself</td><td>Yes</td></tr>
+      <tr><td>File transfer</td><td class="me">Yes, both ways</td><td>No</td><td>Most have it</td></tr>
+      <tr><td>Clipboard</td><td class="me">Yes</td><td>No</td><td>Most have it</td></tr>
+      <tr><td>Host PC</td><td class="me">Windows only</td><td>Windows, macOS, Linux</td><td>Usually all platforms</td></tr>
+      <tr><td>Client device</td><td class="me">Windows, Android</td><td>Windows, macOS, Linux, Android, iOS and more</td><td>Usually all platforms</td></tr>
+    </table>
+    </div>
+    <p class="fine" style="margin-top:12px">"Typical commercial remote desktop" is a general description. Terms differ between products; check each product's own site.</p>
+  </div>
+</section>
+
+<section id="shots" class="band">
+  <div class="wrap">
+    <div class="eyebrow">Screenshots</div>
+    <h2>The real interface</h2>
+    <p class="sec-lead">Computer names, addresses and files in these screenshots are sample data. The app follows your system language: Traditional Chinese or English.</p>
+    <div class="shots">
+      <figure><img loading="lazy" src="../images/pc-setup-check-en.png" width="1100" height="720" alt="The Check tab on a PC, listing the state of Tailscale, Sunshine, Moonlight and the firewall rule"><figcaption>PC: the Check tab lists what is still missing.</figcaption></figure>
+      <figure><img loading="lazy" src="../images/pc-files.png" width="1100" height="720" alt="File transfer on a PC, with this PC on the left and the remote PC on the right"><figcaption>PC: file transfer, local on the left, remote on the right (shown here in Chinese).</figcaption></figure>
+    </div>
+    <div class="tall">
+      <figure><img loading="lazy" src="../images/phone-devices-en.png" width="384" height="832" alt="The device list on a phone, each computer with Connect, Files and Clip buttons"><figcaption>Phone: your computers.</figcaption></figure>
+      <figure><img loading="lazy" src="../images/phone-settings-en.png" width="384" height="832" alt="The settings tab on a phone"><figcaption>Phone: settings.</figcaption></figure>
+      <figure><img loading="lazy" src="../images/pc-toolbar.png" width="300" height="940" alt="The toolbar shown during a session, with quality, frame rate, bitrate and display choices"><figcaption>PC: the in-session toolbar (shown here in Chinese).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>Good to know before you install</h2>
+    <p class="sec-lead">More troubleshooting is in the <a href="../guide.html#faq">FAQ of the guide</a> (Chinese).</p>
+
+    <details>
+      <summary>Does MyDesk cost anything?</summary>
+      <p>No. MyDesk is free. Tailscale has a free plan for personal use; see the Tailscale site for what it covers. Sunshine and Moonlight are free, open-source software.</p>
+    </details>
+    <details>
+      <summary>Which systems are supported?</summary>
+      <p>The host PC must run Windows 10 or 11 (64-bit). You can connect from another Windows PC or from a phone with Android 10 or later. Mac, iPhone and iPad are not supported at this time.</p>
+    </details>
+    <details>
+      <summary>Why do I need Tailscale, Sunshine and Moonlight as well?</summary>
+      <p>MyDesk does not reinvent streaming or networking. It brings three proven tools together: Tailscale connects your devices, Sunshine sends the screen, Moonlight shows it. The Check tab installs them one by one, and the phone app already has Moonlight built in.</p>
+    </details>
+    <details>
+      <summary>Is Tailscale required?</summary>
+      <p>Yes. MyDesk relies on Tailscale to find your other devices and encrypt the connection, so every device needs Tailscale signed in to the same account. In return there is nothing to configure on your router, and it works from any network.</p>
+    </details>
+    <details>
+      <summary>How is this different from using Sunshine and Moonlight directly?</summary>
+      <p>The streaming is the same technology, with the same picture quality and latency. MyDesk adds guided installation and setup, pairing inside the app, two-way file transfer, clipboard sync, and a phone app that has all of it in one place.</p>
+    </details>
+    <details>
+      <summary>Does it work over mobile data?</summary>
+      <p>Yes, as long as Tailscale on the phone and the PC is signed in to the same account and connected. On a slow network, lower the bitrate in the session toolbar.</p>
+    </details>
+    <details>
+      <summary>Can I connect when the PC is off or asleep?</summary>
+      <p>No. The host PC must be on with MyDesk running. Turning on the option to start MyDesk at sign-in is recommended.</p>
+    </details>
+    <details>
+      <summary>Will I be told about new versions?</summary>
+      <p>Yes. Both apps check from time to time while they are open and show the release notes with a download link. Nothing installs by itself: you download and update. Settings and paired devices are kept.</p>
+    </details>
+    <details>
+      <summary>Can I use it to help someone else with their PC?</summary>
+      <p>MyDesk is made for your own devices, and both ends must be on the same Tailscale network. Use it only on your own devices or with the owner's clear consent. If someone calls or messages asking you to install remote software or read out a code, it is almost certainly a scam.</p>
+    </details>
+    <details>
+      <summary>Where is the source code?</summary>
+      <p>The phone app includes Moonlight and is released under GPL-3.0; every release ships the complete <code>source.zip</code>. The PC app contains no GPL code.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <h2>Take your PC with you</h2>
+    <p class="sec-lead" style="margin-left:auto;margin-right:auto">Free to download. Work through the Check tab and you are ready. Each release has three files: the PC app, the phone app, and the full source of the phone app.</p>
+    <div class="btns">
+      <a class="btn pri" id="dl-win2" href="https://github.com/charlie711207/mydesk-releases/releases/latest">Download for Windows</a>
+      <a class="btn" id="dl-apk2" href="https://github.com/charlie711207/mydesk-releases/releases/latest">Download Android APK</a>
+      <a class="btn" href="https://github.com/charlie711207/mydesk-releases/releases">All releases</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>MyDesk</h4>
+        <p>Free remote desktop for your own PC, on Windows and Android.</p>
+        <p>By <a href="https://www.facebook.com/CharlieTinkers">Charlie Tinkers (查理愛亂搞)</a></p>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="../guide.html">Full guide (Chinese)</a></li>
+          <li><a href="https://github.com/charlie711207/mydesk-releases/releases">Downloads and release notes</a></li>
+          <li><a href="../guide.html#legal">Terms, privacy and licenses (Chinese)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/CharlieTinkers">Facebook: Charlie Tinkers</a></li>
+          <li><a href="https://github.com/charlie711207/mydesk-releases/issues">GitHub issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      © 2026 Charlie Tinkers (查理愛亂搞). MyDesk is provided "as is", without warranty of any kind. The phone app is released under GPL-3.0.<br>
+      MyDesk is not affiliated with or endorsed by Tailscale Inc., LizardByte (Sunshine) or the Moonlight project. Those names are trademarks of their respective owners.
+    </div>
+  </div>
+</footer>
+
+<script>
+// Ask GitHub for the latest release and point the buttons at its files; otherwise they keep linking to the Releases page.
+(function () {
+  var api = 'https://api.github.com/repos/charlie711207/mydesk-releases/releases/latest';
+  fetch(api, { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !j.assets) return;
+      function find(suffix) {
+        for (var i = 0; i < j.assets.length; i++) {
+          var a = j.assets[i];
+          if (a.name.toLowerCase().slice(-suffix.length) === suffix &&
+              /^https:\/\/github\.com\//.test(a.browser_download_url)) return a;
+        }
+        return null;
+      }
+      function mb(a) { return (a.size / 1048576).toFixed(1) + ' MB'; }
+      var win = find('windows.zip'), apk = find('android.apk');
+      var v = String(j.tag_name || '').replace(/^v/i, '');
+      [['dl-win', win], ['dl-win2', win], ['dl-apk', apk], ['dl-apk2', apk]].forEach(function (p) {
+        var el = document.getElementById(p[0]);
+        if (!el || !p[1]) return;
+        el.href = p[1].browser_download_url;
+        var s = el.querySelector('.ver');
+        if (s) s.textContent = 'Version ' + v + ' · ' + mb(p[1]);
+      });
+      var line = document.getElementById('ver-line');
+      if (line && v) {
+        var d = j.published_at ? j.published_at.slice(0, 10) : '';
+        line.textContent = 'Latest version ' + v + (d ? ' (' + d + ')' : '') + '.';
+      }
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
