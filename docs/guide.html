@@ -832,6 +832,7 @@
   <tr><td>第一次執行 mydesk.exe 時出現藍色視窗「Windows 已保護您的電腦」</td><td>按<span class="ui">「其他資訊」</span>，再按出現的<span class="ui">「仍要執行」</span>。這是 Windows 對沒有程式碼簽章的新程式的一般提醒，只會出現一次。詳見<a href="#smartscreen">電腦版安裝步驟 1</a>。</td></tr>
   <tr><td>開啟 mydesk.exe 時說找不到 VCRUNTIME140.dll 或 MSVCP140.dll</td><td>資料夾不完整。請把壓縮檔重新解壓縮一次，整個資料夾一起放（裡面應該有 <code>vcruntime140.dll</code>、<code>vcruntime140_1.dll</code>、<code>msvcp140.dll</code>）。</td></tr>
   <tr><td>「一鍵安裝」說這台電腦沒有 winget</td><td>照視窗裡的按鈕到官方網站下載安裝檔（選 Windows 64 位元），裝好後按「重新檢查」。</td></tr>
+  <tr><td>沒接螢幕的電腦，MyDesk 視窗打開是一片空白，或別台連進來看不到畫面</td><td>這台電腦沒有螢幕可以顯示。在顯示卡的 HDMI 或 DP 孔插一個「HDMI 欺騙器」（有獨立顯示卡就插在顯示卡上，不要插主機板的孔），重新開機後再開 MyDesk。也可以改裝虛擬顯示器驅動，效果相同，但要自己安裝與設定。用其他遠端軟體連進這台電腦時看到的空白，也是同一個原因。</td></tr>
   <tr><td>連不進某台電腦</td><td>確認那台的 MyDesk 有開著（沒開就不能連），而且剛開機或剛開啟時 Sunshine 需要 15 到 30 秒才就緒。再看它的「檢查」頁有沒有未完成的項目。</td></tr>
   <tr><td>開啟 MyDesk 時提示「Sunshine 串流服務」未完成</td><td>MyDesk 會自動啟動它，稍等即可；也可在「檢查」頁按「啟動」。</td></tr>
   <tr><td>出現 Slow connection、畫面或滑鼠卡頓</td><td>線路的頻寬不夠或會掉封包。在工具列把<b>流量 Mbps</b> 調低（外網建議 5 到 8，很差時 1 到 3）。只降更新率幫助有限。</td></tr>
