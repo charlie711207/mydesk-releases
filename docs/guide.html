@@ -173,6 +173,7 @@
     /* 窄螢幕：表格太寬時自己左右捲，不要把整頁撐寬 */
     main table { display: block; overflow-x: auto; }
     main table > tbody { display: table; width: 100%; }
+    .grid2 > *, .side > *, .pair > * { min-width: 0; }
   }
   @media print { nav { display: none; } .wrap { display: block; } body { background: #fff; } }
 </style>
