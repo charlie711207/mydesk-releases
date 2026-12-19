@@ -34,6 +34,7 @@ h2 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.3; margin: 0 0 10px; te
 h3 { font-size: 18px; margin: 0 0 6px; }
 p { margin: 0 0 12px; }
 .lead { color: var(--muted); font-size: 18px; max-width: 46em; }
+.claims { font-size: 16px; color: var(--ink); margin-top: -2px; }
 .sec-lead { color: var(--muted); max-width: 44em; margin-bottom: 28px; }
 .eyebrow { color: var(--brand); font-weight: 600; font-size: 14px; letter-spacing: .5px; margin-bottom: 8px; }
 
@@ -129,6 +130,12 @@ tr:last-child td { border-bottom: 0; }
 th { color: var(--muted); font-weight: 600; font-size: 14px; }
 td:first-child { white-space: nowrap; font-weight: 600; }
 @media (max-width: 600px) { td:first-child { white-space: normal; } }
+.tscroll { overflow-x: auto; }
+table.cmp { min-width: 720px; }
+table.cmp td:first-child { white-space: nowrap; color: var(--muted); font-weight: 600; }
+table.cmp .me { background: var(--soft); font-weight: 600; }
+table.cmp th.me { color: var(--brand); }
+.band .card, .band .fact { background: var(--bg); }
 details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; margin-bottom: 10px; }
 summary { cursor: pointer; padding: 15px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
 summary::-webkit-details-marker { display: none; }
@@ -160,9 +167,10 @@ footer a { color: var(--muted); }
       MyDesk
     </a>
     <nav class="links">
-      <a href="#features">功能</a>
       <a href="#how">運作方式</a>
       <a href="#install">安裝</a>
+      <a href="#features">功能</a>
+      <a href="#compare">比較</a>
       <a href="#faq">常見問題</a>
       <a class="keep" href="guide.html">完整說明</a>
       <a class="gh" href="https://github.com/charlie711207/mydesk-releases">GitHub</a>
@@ -177,7 +185,8 @@ footer a { color: var(--muted); }
     <div>
       <div class="eyebrow">免費 · Windows 與 Android</div>
       <h1>連回自己的電腦，檔案和剪貼簿一起帶著走。</h1>
-      <p class="lead">MyDesk 把 Tailscale、Sunshine、Moonlight 整合成一套遠端桌面。人在外面，用另一台電腦或手機就能操作家裡或公司的電腦，還能互傳檔案、同步剪貼簿。</p>
+      <p class="lead">人在外面，用手機或另一台電腦操作家裡或公司的 Windows 電腦，還能互傳檔案、同步剪貼簿。</p>
+      <p class="lead claims">免費、不用註冊 MyDesk 帳號、不用設定路由器、沒有中繼伺服器。</p>
       <div class="btns">
         <a class="btn pri" id="dl-win" href="https://github.com/charlie711207/mydesk-releases/releases/latest">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
@@ -207,10 +216,70 @@ footer a { color: var(--muted); }
   </div>
 </section>
 
-<section id="features">
+<section id="how" class="band">
+  <div class="wrap">
+    <div class="eyebrow">運作方式</div>
+    <h2>你的畫面不會經過我們的伺服器</h2>
+    <p class="sec-lead">因為我們沒有架設任何伺服器。畫面、鍵盤滑鼠、檔案與剪貼簿，都走 Tailscale 在你的裝置之間建立的加密私人網路。</p>
+    <div class="flow">
+      <div class="node">
+        <h3>你手上的裝置</h3>
+        <ul>
+          <li>Windows 電腦：MyDesk ＋ Moonlight</li>
+          <li>Android 手機：MyDesk（已內建串流）</li>
+        </ul>
+        <div class="tags"><span class="tag">控制端</span></div>
+      </div>
+      <div class="pipe"><div><b>Tailscale 加密通道</b><div class="ln"></div>畫面、鍵盤滑鼠、檔案、剪貼簿</div></div>
+      <div class="node">
+        <h3>要連回去的電腦</h3>
+        <ul>
+          <li>Windows 電腦：MyDesk ＋ Sunshine</li>
+          <li>MyDesk 開著才連得進來</li>
+        </ul>
+        <div class="tags"><span class="tag">被控端</span></div>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="card"><h3>不需要 MyDesk 帳號</h3><p>誰能連到你的電腦，由你自己的 Tailscale 網路決定；裝置之間還要再配對授權一次，才能連線與傳檔。</p></div>
+      <div class="card"><h3>不收集使用資料</h3><p>沒有使用統計、沒有當機回報、沒有廣告追蹤。唯一的對外連線是向 GitHub 詢問最新版本號，可以在設定關閉。</p></div>
+      <div class="card"><h3>可以自己查證</h3><p>手機版每一版都附完整原始碼（GPL-3.0）。每個下載檔在 Releases 頁都列出 SHA-256，可以核對檔案沒有被動過。</p></div>
+    </div>
+    <p class="fine" style="margin-top:14px">Tailscale 會知道你的帳號、裝置名稱與裝置之間的連線資訊，適用它自己的隱私政策。完整內容見<a href="guide.html#privacy">說明頁的隱私說明</a>。</p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="eyebrow">安裝</div>
+    <h2>三個步驟，之後一鍵連線</h2>
+    <p class="sec-lead">不用設定路由器的連接埠轉送、不用固定 IP、不用記位址。第一次設定大約十到二十分鐘，主要花在安裝 Tailscale 與 Sunshine；之後開啟 MyDesk 按「連線」就好。</p>
+    <div class="steps">
+      <div class="step">
+        <h3>每台裝置安裝 Tailscale</h3>
+        <p>電腦和手機都安裝 Tailscale，並登入同一個帳號。這一步讓裝置在任何網路下都找得到彼此。</p>
+      </div>
+      <div class="step">
+        <h3>在要被連線的電腦開啟 MyDesk</h3>
+        <p>解壓縮後執行 <code>mydesk.exe</code>，照「檢查」頁一項一項完成：安裝 Sunshine、建立防火牆規則、設定開機啟動。</p>
+      </div>
+      <div class="step">
+        <h3>用另一台電腦或手機連線</h3>
+        <p>在控制端安裝 MyDesk，清單裡會出現你的電腦。第一次要配對授權，之後按「連線」就能操作。</p>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><b>Windows 出現「Windows 已保護您的電腦」</b>按「其他資訊」，再按出現的「仍要執行」。MyDesk 是免費軟體，沒有購買程式碼簽章，所以第一次執行會有這個提醒。<a href="guide.html#smartscreen">圖解步驟</a></div>
+      <div class="note"><b>手機安裝 APK 被擋下</b>要先允許用來開啟檔案的 App 安裝應用程式；Samsung 手機要暫時關閉「自動封鎖程式」。<a href="guide.html#app-s2">詳細步驟</a></div>
+    </div>
+    <p style="margin-top:22px"><a class="btn" href="guide.html">閱讀完整的圖解說明 →</a></p>
+  </div>
+</section>
+
+<section id="features" class="band">
   <div class="wrap">
     <div class="eyebrow">功能</div>
-    <h2>不只是看得到畫面</h2>
+    <h2>不只是看得到畫面，檔案和剪貼簿也帶得走</h2>
     <p class="sec-lead">串流交給成熟的 Sunshine 與 Moonlight，MyDesk 負責把安裝、配對、傳檔這些原本要自己拼湊的事情做完。</p>
     <div class="grid3">
       <div class="card">
@@ -220,13 +289,13 @@ footer a { color: var(--muted); }
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
-        <h3>流暢的遠端桌面</h3>
-        <p>連線中可以隨時切換畫質、畫面更新率、流量與螢幕，網路不好時把流量調低即可。也能送出工作管理員等遠端按鍵。</p>
+        <h3>最高 4K、144 FPS 的遠端桌面</h3>
+        <p>畫質從 HD 到 4K、每秒 30 到 144 格、流量 1 到 40 Mbps，連線中隨時切換不必重連。多螢幕可以切換要看哪一個，也能送出工作管理員等按鍵。</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6l2 2h8v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 14h6M13 12l2 2-2 2"/></svg></div>
         <h3>雙向檔案傳輸</h3>
-        <p>左右兩欄分別是本機與遠端，勾選後上傳或下載。電腦之間也可以把檔案直接拖放到遠端視窗。</p>
+        <p>左右兩欄分別是本機與遠端，勾選後上傳或下載，傳輸進度即時顯示。電腦之間也可以把檔案直接拖放到遠端視窗。</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></svg></div>
@@ -247,67 +316,25 @@ footer a { color: var(--muted); }
   </div>
 </section>
 
-<section id="how" class="band">
+<section id="compare">
   <div class="wrap">
-    <div class="eyebrow">運作方式</div>
-    <h2>你的畫面不會經過我們</h2>
-    <p class="sec-lead">MyDesk 沒有架設任何伺服器。裝置之間走的是 Tailscale 建立的加密私人網路，開發者看不到，也沒有保存任何內容。</p>
-    <div class="flow">
-      <div class="node">
-        <h3>你手上的裝置</h3>
-        <ul>
-          <li>Windows 電腦：MyDesk ＋ Moonlight</li>
-          <li>Android 手機：MyDesk（已內建串流）</li>
-        </ul>
-        <div class="tags"><span class="tag">控制端</span></div>
-      </div>
-      <div class="pipe"><div><b>Tailscale 加密通道</b><div class="ln"></div>畫面、鍵盤滑鼠、檔案、剪貼簿</div></div>
-      <div class="node">
-        <h3>要連回去的電腦</h3>
-        <ul>
-          <li>Windows 電腦：MyDesk ＋ Sunshine</li>
-          <li>MyDesk 開著才連得進來</li>
-        </ul>
-        <div class="tags"><span class="tag">被控端</span></div>
-      </div>
+    <div class="eyebrow">比較</div>
+    <h2>和其他做法差在哪裡？</h2>
+    <p class="sec-lead">MyDesk 用的串流技術和「自己裝 Sunshine 加 Moonlight」是同一套，差別在於把設定、傳檔、剪貼簿補齊。它支援的平台比商用軟體少，下表照實列出。</p>
+    <div class="tscroll">
+    <table class="cmp">
+      <tr><th></th><th class="me">MyDesk</th><th>自己裝 Sunshine＋Moonlight</th><th>一般商用遠端桌面軟體</th></tr>
+      <tr><td>費用</td><td class="me">免費</td><td>免費</td><td>多半有免費版，但常限制用途、裝置數或功能</td></tr>
+      <tr><td>畫面經過誰</td><td class="me">只在自己的裝置之間（Tailscale）</td><td>只在自己的裝置之間</td><td>通常要登入廠商帳號，連線可能經廠商的伺服器</td></tr>
+      <tr><td>安裝與設定</td><td class="me">「檢查」頁逐項帶著裝，配對在 App 裡完成</td><td>自己安裝、設防火牆，到 Sunshine 的網頁輸入配對碼</td><td>裝好登入即可，最省事</td></tr>
+      <tr><td>在外面連線</td><td class="me">靠 Tailscale，不用動路由器</td><td>要自己另外架 VPN 或設連接埠轉送</td><td>可以</td></tr>
+      <tr><td>傳檔案</td><td class="me">有，雙向</td><td>沒有</td><td>多數有</td></tr>
+      <tr><td>剪貼簿</td><td class="me">有</td><td>沒有</td><td>多數有</td></tr>
+      <tr><td>可被連線的電腦</td><td class="me">只有 Windows</td><td>Windows、macOS、Linux</td><td>通常各平台都有</td></tr>
+      <tr><td>用來連線的裝置</td><td class="me">Windows、Android</td><td>Windows、macOS、Linux、Android、iOS 等</td><td>通常各平台都有</td></tr>
+    </table>
     </div>
-    <div style="margin-top:28px">
-      <table>
-        <tr><th>項目</th><th>怎麼處理</th></tr>
-        <tr><td>遠端畫面、輸入、檔案、剪貼簿</td><td>只在你的裝置之間傳送。</td></tr>
-        <tr><td>設定與已配對的裝置</td><td>存在這台電腦或手機裡。</td></tr>
-        <tr><td>檢查新版本</td><td>向 GitHub 詢問最新的版本號，不會送出裝置資料；可在設定關閉。</td></tr>
-        <tr><td>使用統計、當機回報、廣告追蹤</td><td>都沒有。</td></tr>
-      </table>
-      <p class="fine" style="margin-top:12px">Tailscale 會知道你的帳號、裝置名稱與裝置之間的連線資訊，適用它自己的隱私政策。完整內容見<a href="guide.html#privacy">說明頁的隱私說明</a>。</p>
-    </div>
-  </div>
-</section>
-
-<section id="install">
-  <div class="wrap">
-    <div class="eyebrow">安裝</div>
-    <h2>三個步驟開始使用</h2>
-    <p class="sec-lead">第一次設定大約需要十到二十分鐘，主要花在安裝 Tailscale 與 Sunshine。之後每次連線只要開啟 MyDesk 按「連線」。</p>
-    <div class="steps">
-      <div class="step">
-        <h3>每台裝置安裝 Tailscale</h3>
-        <p>電腦和手機都安裝 Tailscale，並登入同一個帳號。這一步讓裝置在任何網路下都找得到彼此。</p>
-      </div>
-      <div class="step">
-        <h3>在要被連線的電腦開啟 MyDesk</h3>
-        <p>解壓縮後執行 <code>mydesk.exe</code>，照「檢查」頁一項一項完成：安裝 Sunshine、建立防火牆規則、設定開機啟動。</p>
-      </div>
-      <div class="step">
-        <h3>用另一台電腦或手機連線</h3>
-        <p>在控制端安裝 MyDesk，清單裡會出現你的電腦。第一次要配對授權，之後按「連線」就能操作。</p>
-      </div>
-    </div>
-    <div class="notes">
-      <div class="note"><b>Windows 出現「Windows 已保護您的電腦」</b>按「其他資訊」，再按出現的「仍要執行」。MyDesk 是免費軟體，沒有購買程式碼簽章，所以第一次執行會有這個提醒。<a href="guide.html#smartscreen">圖解步驟</a></div>
-      <div class="note"><b>手機安裝 APK 被擋下</b>要先允許用來開啟檔案的 App 安裝應用程式；Samsung 手機要暫時關閉「自動封鎖程式」。<a href="guide.html#app-s2">詳細步驟</a></div>
-    </div>
-    <p style="margin-top:22px"><a class="btn" href="guide.html">閱讀完整的圖解說明 →</a></p>
+    <p class="fine" style="margin-top:12px">「一般商用遠端桌面軟體」是概略的描述，各家條件不同，請以各產品官網為準。</p>
   </div>
 </section>
 
@@ -347,6 +374,14 @@ footer a { color: var(--muted); }
       <p>MyDesk 沒有自己重寫串流和網路，而是把這三套成熟的軟體整合起來：Tailscale 負責讓裝置互相連到，Sunshine 把畫面送出去，Moonlight 顯示畫面。MyDesk 的「檢查」頁會帶你逐項裝好，手機版則已經內建 Moonlight。</p>
     </details>
     <details>
+      <summary>一定要用 Tailscale 嗎？</summary>
+      <p>是的。MyDesk 靠 Tailscale 找到你的其他裝置並建立加密連線，所以每台裝置都要安裝 Tailscale 並登入同一個帳號。好處是不用設定路由器，在任何網路下都連得到。</p>
+    </details>
+    <details>
+      <summary>和直接用 Sunshine 加 Moonlight 有什麼不同？</summary>
+      <p>畫面串流是同一套技術，畫質與延遲相同。MyDesk 多做的是：逐項帶你安裝與設定、在 App 裡完成配對、雙向傳檔、剪貼簿同步，以及手機版把這些整合在同一個 App。</p>
+    </details>
+    <details>
       <summary>在外面用手機的行動網路也連得到嗎？</summary>
       <p>可以，只要手機和電腦的 Tailscale 都登入同一個帳號並保持連線。網路較慢時，把連線工具列的「流量」調低會比較順。</p>
     </details>
@@ -371,8 +406,8 @@ footer a { color: var(--muted); }
 
 <section class="band cta">
   <div class="wrap">
-    <h2>下載 MyDesk</h2>
-    <p class="sec-lead" style="margin-left:auto;margin-right:auto">每一版有三個檔案：電腦版、手機版，以及手機版的完整原始碼。</p>
+    <h2>把自己的電腦帶在身上</h2>
+    <p class="sec-lead" style="margin-left:auto;margin-right:auto">免費下載，照「檢查」頁一項一項完成就能開始使用。每一版有三個檔案：電腦版、手機版，以及手機版的完整原始碼。</p>
     <div class="btns">
       <a class="btn pri" id="dl-win2" href="https://github.com/charlie711207/mydesk-releases/releases/latest">下載 Windows 版</a>
       <a class="btn" id="dl-apk2" href="https://github.com/charlie711207/mydesk-releases/releases/latest">下載 Android APK</a>
